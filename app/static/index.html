@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deepgram TTS Lab</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Deepgram TTS Lab</h1>
+      <p class="tagline">Interactive <code>/v1/speak</code> WebSocket playground</p>
+    </header>
+
+    <main>
+      <section class="panel config-panel">
+        <h2>Session</h2>
+
+        <div class="field">
+          <label for="voice-select">Voice</label>
+          <select id="voice-select" aria-label="Voice"></select>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Encoding</span>
+          <div class="checkbox-group" id="encoding-group" role="group" aria-label="Encodings"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Sample rate (Hz)</span>
+          <div class="checkbox-group" id="sample-rate-group" role="group" aria-label="Sample rates"></div>
+        </div>
+
+        <div class="button-row">
+          <button id="btn-connect" class="primary">Connect</button>
+          <button id="btn-reconnect" class="warning" hidden>Reconnect</button>
+          <button id="btn-disconnect" class="ghost" disabled>Disconnect</button>
+          <span id="dirty-indicator" class="dirty-hint" hidden>
+            Config changed — click Reconnect to apply
+          </span>
+        </div>
+      </section>
+
+      <section class="panel input-panel">
+        <h2>Input</h2>
+        <textarea
+          id="text-input"
+          rows="4"
+          placeholder="Type text to synthesize…"
+        >Hello from the otter slide!</textarea>
+
+        <div class="button-row">
+          <button id="btn-speak" class="primary" disabled>Speak</button>
+          <button id="btn-flush" class="accent" disabled>Flush</button>
+          <label class="inline-check">
+            <input type="checkbox" id="chunk-toggle" />
+            <span>Chunk by word</span>
+          </label>
+          <label class="inline-check" id="chunk-delay-wrap" hidden>
+            <span>Delay</span>
+            <input type="number" id="chunk-delay" value="50" min="0" max="5000" step="10" />
+            <span>ms</span>
+          </label>
+        </div>
+
+        <p class="hint">
+          <strong>Speak</strong> buffers text into Deepgram's internal queue.
+          <strong>Flush</strong> forces immediate synthesis of whatever is buffered and is
+          enabled once you have sent at least one Speak since the last Flush.
+        </p>
+      </section>
+
+      <section class="panel combos-panel">
+        <div class="combos-header">
+          <h2>Combos</h2>
+          <span id="combo-count" class="combo-count"></span>
+        </div>
+        <div id="combos-grid" class="combos-grid"></div>
+        <p id="no-combos-hint" class="hint">
+          Not connected. Select encodings and sample rates above, then click Connect.
+        </p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span id="global-status" class="status-pill status-idle">Idle</span>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
